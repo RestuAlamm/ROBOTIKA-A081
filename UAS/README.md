@@ -49,7 +49,7 @@ Repositori ini berisi dokumentasi dan implementasi Tugas UAS Mata Kuliah Robotik
 
 ---
 
-## Video Presentasi & Demo UGV
+## Video Demo UGV
 Klik gambar di bawah untuk menonton video demo UGV di YouTube:
 
 [![Tonton Video Demo UGV](https://img.youtube.com/vi/sV5OeyPggmw/hqdefault.jpg)](https://youtube.com/shorts/sV5OeyPggmw?si=fgFOLkqf7diWLPOSO)

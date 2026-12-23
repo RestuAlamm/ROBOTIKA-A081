@@ -1,9 +1,9 @@
-# Presentasi dan Demo UGV Skid-Steer Berbasis AI
+# Demo UGV Skid-Steer Berbasis AI
 
 Folder ini memuat dokumentasi video demo serta materi presentasi Tugas UAS Mata Kuliah Robotika.
 
 ## Video Demo UGV
-Klik *thumbnail* atau tautan di bawah untuk membuka video di YouTube:
+Klik gambar di bawah untuk menonton video demo UGV di YouTube:
 
 [![Tonton Video Demo UGV](https://img.youtube.com/vi/sV5OeyPggmw/hqdefault.jpg)](https://youtube.com/shorts/sV5OeyPggmw?si=fgFOLkqf7diWLPOSO)
 
