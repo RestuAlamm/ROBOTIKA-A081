@@ -1,0 +1,2 @@
+Judul Proyek: UGV Skid-Steer Berbasis AI (MediaPipe BlazePose) untuk Kendali dan Surveillance
+Link Video Presentasi & Demo UGV: proses upload
