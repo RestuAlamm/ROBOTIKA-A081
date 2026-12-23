@@ -1,17 +1,36 @@
 # UAS Robotika — UGV Skid-Steer Berbasis AI (MediaPipe BlazePose)
 
-Repositori ini berisi dokumentasi dan implementasi Tugas UAS Mata Kuliah Robotika berupa pengembangan **Unmanned Ground Vehicle (UGV) Skid-Steer** yang mengintegrasikan kecerdasan buatan (*Deep Learning*) **MediaPipe Pose (BlazePose)** untuk **Kendali Otonom** dan **Surveillance**.
+| Informasi | Detail |
+| :--- | :--- |
+| **Nama** | Restu Alam |
+| **NPM** | 24081010352 |
+| **Program Studi** | Informatika — UPN "Veteran" Jawa Timur |
+| **Topik** | Kendali Otonom & *Surveillance* UGV *Skid-Steer* Berbasis MediaPipe BlazePose |
 
-## Metode AI yang Digunakan
-* **Model:** MediaPipe Pose (*BlazePose*, arsitektur CNN ringan untuk estimasi 33 titik *landmark* tubuh manusia secara *real-time* di CPU).
-* **AI untuk Kendali:** Menggunakan titik tengah bahu (*shoulder midpoint*) dan lebar bahu dalam piksel untuk mengarahkan UGV mengikuti target manusia secara otomatis melalui komunikasi Serial ke Arduino & driver motor BTS7960.
-* **AI untuk Surveillance:** Mendeteksi keberadaan manusia beserta analisis postur (berdiri / membungkuk / terjatuh) yang secara otomatis menyimpan bukti gambar (*auto-snapshot*) dan mencatat log aktivitas ke file CSV lengkap dengan *timestamp*.
+Repositori ini berisi dokumentasi dan implementasi Tugas UAS Mata Kuliah Robotika berupa pengembangan **Unmanned Ground Vehicle (UGV) Skid-Steer** yang mengintegrasikan kecerdasan buatan (*Deep Learning*) **MediaPipe Pose (BlazePose)** untuk **Kendali Otonom** dan **Surveillance** secara *real-time* di CPU.
 
-## Struktur Folder
-* `1_AI_Kendali/` — Kode Python deteksi BlazePose untuk kendali gerak (`ai_kendali_ugv.py`) dan firmware Arduino driver motor BTS7960 (`ugv_arduino_bts7960.ino`).
-* `2_AI_Surveillance/` — Kode Python sistem pemantauan otomatis (`ai_surveillance.py`), log deteksi (`surveillance_log.csv`), dan folder tangkapan gambar (`snapshots/`).
-* `3_Draft_Paper/` — Naskah *draft paper* penelitian (`draft_paper.md` / PDF) beserta daftar referensi jurnal.
-* `4_Presentasi_dan_Demo/` — Tautan video rekaman presentasi dan demo UGV (`link_video.txt`) serta file slide presentasi.
+![Prototipe UGV Skid-Steer](3_Draft_Paper/images/IMG_0971.PNG)
+
+---
+
+## Ringkasan Pemenuhan Syarat UAS
+
+| Syarat Tugas UAS | Implementasi pada Proyek | Lokasi File |
+| :--- | :--- | :--- |
+| **Metode AI** | **MediaPipe Pose (BlazePose)** — estimasi 33 *landmark* tubuh manusia (*real-time* di CPU) | [`1_AI_Kendali/`](1_AI_Kendali/) & [`2_AI_Surveillance/`](2_AI_Surveillance/) |
+| **AI untuk Kendali** | *Person-following* dari titik tengah & lebar bahu via Serial ke Arduino + BTS7960 (*failsafe* 500 ms) | [`ai_kendali_ugv.py`](1_AI_Kendali/ai_kendali_ugv.py) & [`ugv_arduino_bts7960.ino`](1_AI_Kendali/ugv_arduino_bts7960.ino) |
+| **AI untuk Surveillance** | Klasifikasi postur (berdiri, duduk, tegak, terjatuh/rendah) + *auto-snapshot* & log CSV | [`ai_surveillance.py`](2_AI_Surveillance/ai_surveillance.py), [`surveillance_log.csv`](2_AI_Surveillance/surveillance_log.csv), [`snapshots/`](2_AI_Surveillance/snapshots/) |
+| **Draft Paper** | Naskah draf paper lengkap (Abstrak–Kesimpulan, tabel uji, dokumentasi foto, 20 referensi IEEE) | [`draft_paper.md`](3_Draft_Paper/draft_paper.md) |
+| **Presentasi & Demo** | Video rekaman demo UGV (YouTube) dan dokumentasi presentasi | [`4_Presentasi_dan_Demo/`](4_Presentasi_dan_Demo/) |
+
+---
+
+## Arsitektur Singkat Sistem
+* **Persepsi AI:** Python + OpenCV + MediaPipe BlazePose (`mediapipe==0.10.21`).
+* **Kendali & Aktuator:** Arduino menerima karakter Serial (`F`, `B`, `L`, `R`, `S` pada 115200 bps) untuk menggerakkan dua driver motor arus tinggi **BTS7960** (*skid-steer*), dilengkapi *deadzone* ±65 piksel dan penguncian pin `EN` saat *failsafe*.
+* **Surveillance:** Menganalisis rasio vertikal bahu, pinggul, dan lutut untuk memicu *auto-snapshot* dan pencatatan *timestamp* ke `surveillance_log.csv` dengan *cooldown* 5 detik.
+
+---
 
 ## Cara Menjalankan
 1. Instal dependensi Python:
@@ -28,5 +47,11 @@ Repositori ini berisi dokumentasi dan implementasi Tugas UAS Mata Kuliah Robotik
    python 2_AI_Surveillance/ai_surveillance.py
    ```
 
+---
+
 ## Video Presentasi & Demo UGV
-* **Link Video:** [![Tonton Video Demo UGV](https://img.youtube.com/vi/sV5OeyPggmw/hqdefault.jpg)](https://youtube.com/shorts/sV5OeyPggmw?si=fgFOLkqf7diWLPOSO)
+Klik gambar di bawah untuk menonton video demo UGV di YouTube:
+
+[![Tonton Video Demo UGV](https://img.youtube.com/vi/sV5OeyPggmw/hqdefault.jpg)](https://youtube.com/shorts/sV5OeyPggmw?si=fgFOLkqf7diWLPOSO)
+
+* **Tautan Langsung:** [https://youtube.com/shorts/sV5OeyPggmw](https://youtube.com/shorts/sV5OeyPggmw?si=fgFOLkqf7diWLPOSO)

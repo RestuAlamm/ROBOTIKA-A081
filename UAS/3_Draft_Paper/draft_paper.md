@@ -33,7 +33,7 @@ Platform UGV dirancang menggunakan mekanisme kemudi diferensial empat roda (**sk
 ![Prototipe Fisik UGV Skid-Steer](images/IMG_0971.PNG)  
 *Gambar 1. Prototipe fisik Unmanned Ground Vehicle (UGV) skid-steer tampak keseluruhan.*
 
-![Rangkaian Elektronik UGV](images/IMG_0922.HEIC)  
+![Rangkaian Elektronik UGV](images/IMG_0922.jpg)  
 *Gambar 2. Susunan rangkaian elektronik Arduino, driver motor BTS7960, dan sistem distribusi daya UGV.*
 
 **Tabel 1. Pemetaan Pin Arduino ke Driver Motor BTS7960**
